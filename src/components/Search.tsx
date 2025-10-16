@@ -1,5 +1,6 @@
 import * as React from "react";
 import '../styles/search.scss';
+import '../styles/loader.scss';
 import {useEffect, useState} from "react";
 import {getCity} from "../api/city";
 import {Cities} from "../types";
@@ -22,9 +23,9 @@ export const Search: React.FC = () => {
 
     const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setIsloading(true);
         setIsError(false);
         setWeather(null);
-        setIsloading(true);
         getCity(city)
             .then(result => {
                 console.log(result);
@@ -37,10 +38,9 @@ export const Search: React.FC = () => {
 
     useEffect(() => {
         if (coords.length <= 1) return;
-
+        setIsloading(true);
         setCities([]);
         setCity('');
-        setIsloading(true);
         if (!!coords[0] && !!coords[1]) {
             getWeather(coords[0], coords[1])
                 .then(result => {
@@ -68,8 +68,8 @@ export const Search: React.FC = () => {
                 />
                 <button type='submit' className='search__button'>🔎</button>
             </div>
-            {isloading && <p>Loading...</p>}
-            {cities.length > 0 &&
+            {isloading && <div className="loader" />}
+            {(cities.length > 0 && !isloading)  &&
                 <ul className='search__list'>
                     {cities.map(city => (
                         <li className='search__list__item' key={city.lon + city.lat}>

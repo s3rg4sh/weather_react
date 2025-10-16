@@ -1,0 +1,15 @@
+.loader {
+  margin-top: 20px;
+  width: 40px;
+  aspect-ratio: 1.154;
+  --_g: no-repeat radial-gradient(farthest-side,#000 90%,#0000);
+  background:
+          var(--_g) 50%  0,
+          var(--_g) 0    100%,
+          var(--_g) 100% 100%;
+  background-size: 25% calc(25%*1.154);
+  animation: loader 1s infinite;
+}
+@keyframes loader{
+  50%,100% {background-position: 100% 100%,50% 0,0 100%}
+}
